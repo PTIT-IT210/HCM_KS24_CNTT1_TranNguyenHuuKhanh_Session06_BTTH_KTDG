@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh Sách Sách - Bookstore</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        header {
+            padding: 30px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        table {
+            width: 100%;
+            border: black;
+            border-collapse: collapse ;
+            background-color: white;
+            margin-bottom: 40px;
+        }
+        thead {
+            background-color: #667eea;
+            color: white;
+        }
+        th {
+            padding: 18px;
+            text-align: left;
+        }
+        td {
+            padding: 16px 18px;
+        }
+        .action-link {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #667eea;
+            color: white;
+            border-radius: 4px;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 60px;
+            border-top: 4px solid #667eea;
+        }
+        footer p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Bookstore Management</h1>
+        <p th:text="${title}">Danh Sách Sách</p>
+    </header>
+
+    <main>
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã Sách</th>
+                    <th>Tên Sách</th>
+                    <th>Tác Giả</th>
+                    <th>Giá Bán</th>
+                    <th>Hành Động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${books}" th:classappend="${book.price >= 300000} ? 'high-price'">
+                    <td th:text="${book.id}">1</td>
+                    <td class="book-name" th:text="${book.name}">Book Name</td>
+                    <td class="author" th:text="${book.author}">Author</td>
+                    <td class="price" th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')}">250,000</td>
+                    <td>
+                        <a class="action-link" th:href="@{/books/{id}(id=${book.id})}">Xem Chi Tiết</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Bookstore - All rights reserved</p>
+        <p>Contact: bookstore@example.com</p>
+    </footer>
+</body>
+</html>
+
